@@ -236,17 +236,17 @@ class TeacherApproveView(APIView):
     def post(self, request, pk):
         try:
             teacher = Teacher.objects.get(pk=pk)
-            if teacher.active:
+            if teacher.is_validated :
                 return success_response("Teacher is already approved", None)
             
             # টিচারকে অ্যাক্টিভ করা
-            teacher.active = True
+            teacher.is_validated  = True
             teacher.save()
             
             return success_response(f"Teacher {teacher.first_name} has been approved successfully", {
                 "id": teacher.id,
                 "email": teacher.user.email,
-                "active": teacher.active
+                "is_validated": teacher.is_validated 
             })
         except Teacher.DoesNotExist:
             return error_response("Teacher not found", "Invalid ID", status_code=404)

@@ -66,7 +66,7 @@ class Teacher(models.Model):
     offline = models.BooleanField(default=True)
     
     # স্ট্যাটাস এবং ভেরিফিকেশন
-    active = models.BooleanField(default=False) 
+    active = models.BooleanField(default=True) 
     blocked = models.BooleanField(default=False)
     is_validated = models.BooleanField(default=False) # (আপনার রিকোয়ারমেন্ট অনুযায়ী)
     is_shorted = models.BooleanField(default=False)
